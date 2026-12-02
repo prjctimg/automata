@@ -1,0 +1,28 @@
+name: Daily Script Runner
+
+on:
+  schedule:
+    - cron: '0 0 * * 6'  # Run every Sat at 12 AM UTC
+  workflow_dispatch:  # Allow manual triggering
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '23'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run script with GH_PAT
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          export GH_PAT="$GH_PAT"
+          node run.js

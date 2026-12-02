@@ -1,0 +1,24 @@
+
+name: Update Reading Status
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/reading.yml'
+
+jobs:
+  validate-yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      # Simply validates that the file exists and is readable, 
+      # actual logic is now inside the app reading the YAML directly.
+      - name: Check YAML
+        run: |
+          if [ -f data/reading.yml ]; then
+            echo "Reading list exists."
+          else
+            echo "Reading list missing!"
+            exit 1
+          fi
