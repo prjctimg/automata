@@ -1,0 +1,15 @@
+name: 'awesome-ratatui: Links'
+'on':
+  pull_request:
+    branches:
+    - main
+  schedule:
+  - cron: 00 18 * * *
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - awesome-ratatui-links
+jobs:
+  run:
+    uses: ./.github/workflows/awesome-ratatui/links.yml
+    secrets: inherit

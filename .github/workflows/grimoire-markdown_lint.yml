@@ -1,0 +1,14 @@
+name: 'grimoire: Markdown Lint'
+'on':
+  pull_request: null
+  push:
+    branches:
+    - main
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grimoire-markdown_lint
+jobs:
+  run:
+    uses: ./.github/workflows/grimoire/markdown_lint.yml
+    secrets: inherit

@@ -1,0 +1,22 @@
+name: 'lwn-archive: Release archive + reader'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v2026.11.15). Required for manual runs.
+        required: false
+        type: string
+  repository_dispatch:
+    types:
+    - lwn-archive-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/lwn-archive/release.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}

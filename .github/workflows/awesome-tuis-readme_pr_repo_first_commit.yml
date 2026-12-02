@@ -1,0 +1,21 @@
+name: 'awesome-tuis: README PR Repository Date'
+'on':
+  pull_request_target:
+    types:
+    - opened
+    - synchronize
+    - reopened
+    - edited
+    paths:
+    - README.md
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - awesome-tuis-readme_pr_repo_first_commit
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  run:
+    uses: ./.github/workflows/awesome-tuis/readme_pr_repo_first_commit.yml
+    secrets: inherit

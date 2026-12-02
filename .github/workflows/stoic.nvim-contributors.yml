@@ -1,0 +1,15 @@
+name: 'stoic.nvim: Update contributors'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - stoic.nvim-contributors
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/stoic.nvim/contributors.yml
+    secrets: inherit

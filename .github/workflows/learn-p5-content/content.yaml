@@ -1,6 +1,13 @@
 name: Publish Content Pack
 
 on:
+  workflow_call:
+    inputs:
+      content_version:
+        description: Content version (optional)
+        required: false
+        type: string
+
   workflow_dispatch:
     inputs:
       content_version:

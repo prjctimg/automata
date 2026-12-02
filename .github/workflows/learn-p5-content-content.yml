@@ -1,0 +1,27 @@
+name: 'learn-p5-content: Publish Content Pack'
+'on':
+  workflow_dispatch:
+    inputs:
+      content_version:
+        description: Content version (optional)
+        required: false
+        type: string
+  push:
+    branches:
+    - main
+    paths:
+    - courses/**
+    - scripts/**
+    - package.json
+    - package-lock.json
+  repository_dispatch:
+    types:
+    - learn-p5-content-content
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/learn-p5-content/content.yaml
+    secrets: inherit
+    with:
+      content_version: ${{ inputs.content_version }}

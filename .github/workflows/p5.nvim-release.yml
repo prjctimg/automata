@@ -1,0 +1,22 @@
+name: 'p5.nvim: Release'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release (e.g. v0.8.0)
+        type: string
+        required: false
+  repository_dispatch:
+    types:
+    - p5.nvim-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/p5.nvim/release.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}

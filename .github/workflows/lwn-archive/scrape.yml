@@ -1,6 +1,7 @@
 name: Scrape LWN
 
 on:
+  workflow_call:
   schedule:
     # Every 30 minutes
     - cron: "*/30 * * * *"

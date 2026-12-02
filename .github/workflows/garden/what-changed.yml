@@ -7,6 +7,13 @@ name: What changed
 #
 # Runs every Monday at 06:00 UTC, or on demand with an optional window.
 on:
+  workflow_call:
+    inputs:
+      since:
+        description: Window start (git date, e.g. '14 days ago'). Defaults to 7 days ago.
+        required: false
+        type: string
+
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -31,7 +38,7 @@ jobs:
       - name: Generate report
         id: report
         env:
-          SINCE: ${{ github.event.inputs.since }}
+          SINCE: ${{ inputs.since || github.event.inputs.since }}
         run: |
           set -euo pipefail
           python3 scripts/what-changed.py --since "${SINCE:-7 days ago}" --out what-changed.md

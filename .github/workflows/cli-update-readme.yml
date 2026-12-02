@@ -1,0 +1,17 @@
+name: 'cli: Update README'
+'on':
+  push:
+    branches:
+    - master
+    paths:
+    - frontend/src/content/tools/**/*.md
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - cli-update-readme
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/cli/update-readme.yml
+    secrets: inherit

@@ -1,0 +1,22 @@
+name: 'p5d: Release'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release (e.g. v0.1.0)
+        type: string
+        required: false
+  repository_dispatch:
+    types:
+    - p5d-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/p5d/release.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}

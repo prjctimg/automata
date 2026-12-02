@@ -4,6 +4,7 @@ name: Update contributors
 # Runs on tag pushes (right after a release) and on demand -- never on ordinary
 # commits, so it can never loop with itself.
 on:
+  workflow_call:
   push:
     tags: ["v*"]
   workflow_dispatch:

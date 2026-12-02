@@ -1,0 +1,16 @@
+name: 'grimoire: Release'
+'on':
+  pull_request: null
+  push:
+    tags:
+    - '**[0-9]+.[0-9]+.[0-9]+*'
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grimoire-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/grimoire/release.yml
+    secrets: inherit

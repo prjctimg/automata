@@ -1,0 +1,22 @@
+name: 'prjctimg.me: What changed'
+'on':
+  schedule:
+  - cron: 0 6 * * 1
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Window start (git date, e.g. '14 days ago'). Defaults to 7 days ago.
+        required: false
+        type: string
+  repository_dispatch:
+    types:
+    - prjctimg.me-what-changed
+permissions:
+  contents: read
+  issues: write
+jobs:
+  run:
+    uses: ./.github/workflows/prjctimg.me/what-changed.yml
+    secrets: inherit
+    with:
+      since: ${{ inputs.since }}

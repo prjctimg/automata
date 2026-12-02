@@ -1,0 +1,19 @@
+name: 'cli: Deploy'
+'on':
+  push:
+    branches:
+    - master
+    paths:
+    - frontend/**
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - cli-deploy
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  run:
+    uses: ./.github/workflows/cli/deploy.yml
+    secrets: inherit

@@ -13,6 +13,7 @@ name: Links
 # - Only the issue job can write issues. Keeping that permission off the checker
 #   job means pull requests can run with read-only repository access.
 on:
+  workflow_call:
   # PR checks catch broken links introduced by a change.
   pull_request:
     branches: [main]

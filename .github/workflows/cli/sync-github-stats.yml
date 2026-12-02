@@ -1,6 +1,7 @@
 name: Sync GitHub stats
 
 on:
+  workflow_call:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:

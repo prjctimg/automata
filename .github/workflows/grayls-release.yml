@@ -1,0 +1,24 @@
+name: 'grayls: release'
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - src/**
+    - syntaxes/**
+    - package.json
+    - package-lock.json
+    - esbuild.js
+    - tsconfig.json
+    - language-configuration.json
+    - .github/workflows/release.yml
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grayls-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/grayls/release.yml
+    secrets: inherit

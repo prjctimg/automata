@@ -1,0 +1,16 @@
+name: 'p5.nvim: Nightly'
+'on':
+  push:
+    branches:
+    - main
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - p5.nvim-nightly
+permissions:
+  contents: write
+  actions: write
+jobs:
+  run:
+    uses: ./.github/workflows/p5.nvim/nightly.yml
+    secrets: inherit

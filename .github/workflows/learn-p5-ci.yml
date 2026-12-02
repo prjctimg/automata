@@ -1,0 +1,16 @@
+name: 'learn-p5: CI'
+'on':
+  push:
+    branches:
+    - main
+  pull_request: null
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - learn-p5-ci
+permissions:
+  contents: read
+jobs:
+  run:
+    uses: ./.github/workflows/learn-p5/ci.yaml
+    secrets: inherit

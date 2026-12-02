@@ -1,0 +1,13 @@
+name: 'grdn: Update Reading Status'
+'on':
+  workflow_dispatch: null
+  push:
+    paths:
+    - data/reading.yml
+  repository_dispatch:
+    types:
+    - grdn-update-reading
+jobs:
+  run:
+    uses: ./.github/workflows/grdn/update-reading.yml
+    secrets: inherit

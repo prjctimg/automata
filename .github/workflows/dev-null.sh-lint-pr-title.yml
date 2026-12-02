@@ -1,0 +1,20 @@
+name: 'dev-null.sh: Lint pull request title'
+'on':
+  pull_request:
+    branches:
+    - production
+    types:
+    - opened
+    - edited
+    - synchronize
+    - reopened
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - dev-null.sh-lint-pr-title
+permissions:
+  contents: read
+jobs:
+  run:
+    uses: ./.github/workflows/dev-null.sh/lint-pr-title.yml
+    secrets: inherit

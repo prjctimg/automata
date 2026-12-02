@@ -1,0 +1,10 @@
+name: 'grimoire: Check for typos'
+'on':
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grimoire-typos
+jobs:
+  run:
+    uses: ./.github/workflows/grimoire/typos.yml
+    secrets: inherit

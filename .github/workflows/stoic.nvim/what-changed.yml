@@ -1,6 +1,7 @@
 name: What changed
 
 on:
+  workflow_call:
   schedule:
     - cron: "0 9 * * 1"  # Monday 09:00 UTC
   workflow_dispatch:

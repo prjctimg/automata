@@ -1,0 +1,10 @@
+name: 'grimoire: Format the Rust Code'
+'on':
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grimoire-fmt
+jobs:
+  run:
+    uses: ./.github/workflows/grimoire/fmt.yml
+    secrets: inherit

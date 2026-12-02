@@ -1,6 +1,7 @@
 name: README PR Repository Date
 
 on:
+  workflow_call:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
     paths:

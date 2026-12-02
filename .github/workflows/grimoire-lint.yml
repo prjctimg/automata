@@ -1,0 +1,12 @@
+name: 'grimoire: Lint'
+'on':
+  push: null
+  pull_request: null
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grimoire-lint
+jobs:
+  run:
+    uses: ./.github/workflows/grimoire/lint.yml
+    secrets: inherit

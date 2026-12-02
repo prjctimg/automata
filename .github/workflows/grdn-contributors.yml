@@ -1,0 +1,15 @@
+name: 'grdn: Update contributors'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - grdn-contributors
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/grdn/contributors.yml
+    secrets: inherit

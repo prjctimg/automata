@@ -1,6 +1,13 @@
 name: Release archive + reader
 
 on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag (e.g. v2026.11.15). Required for manual runs.
+        required: false
+        type: string
+
   push:
     tags:
       - "v*"

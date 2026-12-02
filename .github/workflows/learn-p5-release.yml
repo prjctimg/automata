@@ -1,0 +1,15 @@
+name: 'learn-p5: Build & Publish Release APK'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - learn-p5-release
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/learn-p5/release.yaml
+    secrets: inherit

@@ -1,0 +1,15 @@
+name: 'awesome-tuis: Link Checker'
+'on':
+  schedule:
+  - cron: 17 6 * * 1
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - awesome-tuis-link_check
+permissions:
+  contents: read
+  issues: write
+jobs:
+  run:
+    uses: ./.github/workflows/awesome-tuis/link_check.yml
+    secrets: inherit

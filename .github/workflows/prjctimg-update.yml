@@ -1,0 +1,17 @@
+name: 'prjctimg: Update README'
+'on':
+  schedule:
+  - cron: 0 */6 * * *
+  push:
+    branches:
+    - main
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - prjctimg-update
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/prjctimg/update.yml
+    secrets: inherit

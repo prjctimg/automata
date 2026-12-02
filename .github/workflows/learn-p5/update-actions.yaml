@@ -1,6 +1,7 @@
 name: Update GitHub Actions
 
 on:
+  workflow_call:
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:

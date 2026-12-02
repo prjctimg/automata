@@ -1,0 +1,15 @@
+name: 'learn-p5: Update GitHub Actions'
+'on':
+  schedule:
+  - cron: 0 3 * * 1
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - learn-p5-update-actions
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  run:
+    uses: ./.github/workflows/learn-p5/update-actions.yaml
+    secrets: inherit

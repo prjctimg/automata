@@ -1,0 +1,14 @@
+name: 'cli: Validate submission'
+'on':
+  pull_request:
+    paths:
+    - frontend/src/content/tools/**/*.md
+    - frontend/src/content/categories/**/*.md
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - cli-validate-pr
+jobs:
+  run:
+    uses: ./.github/workflows/cli/validate-pr.yml
+    secrets: inherit

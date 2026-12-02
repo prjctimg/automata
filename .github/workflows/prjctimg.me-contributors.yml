@@ -1,0 +1,15 @@
+name: 'prjctimg.me: Update contributors'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - prjctimg.me-contributors
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/prjctimg.me/contributors.yml
+    secrets: inherit

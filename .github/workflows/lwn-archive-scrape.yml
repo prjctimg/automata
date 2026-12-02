@@ -1,0 +1,14 @@
+name: 'lwn-archive: Scrape LWN'
+'on':
+  schedule:
+  - cron: '*/30 * * * *'
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - lwn-archive-scrape
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/lwn-archive/scrape.yml
+    secrets: inherit

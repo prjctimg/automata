@@ -1,0 +1,16 @@
+name: 'awesome-ratatui: Lint'
+'on':
+  push: null
+  pull_request:
+    branches:
+    - main
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - awesome-ratatui-lint
+permissions:
+  contents: read
+jobs:
+  run:
+    uses: ./.github/workflows/awesome-ratatui/lint.yml
+    secrets: inherit

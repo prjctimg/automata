@@ -1,0 +1,15 @@
+name: 'skchbk: Update contributors'
+'on':
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - skchbk-contributors
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/skchbk/contributors.yml
+    secrets: inherit

@@ -1,0 +1,12 @@
+name: 'profile: Update README'
+'on':
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - profile-update
+permissions:
+  contents: write
+jobs:
+  run:
+    uses: ./.github/workflows/profile/update.yml
+    secrets: inherit

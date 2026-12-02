@@ -1,0 +1,12 @@
+name: 'unfollow: Daily Script Runner'
+'on':
+  schedule:
+  - cron: 0 0 * * 6
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - unfollow-daily-runner
+jobs:
+  run:
+    uses: ./.github/workflows/unfollow/daily-runner.yml
+    secrets: inherit

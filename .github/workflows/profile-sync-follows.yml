@@ -1,0 +1,12 @@
+name: 'profile: Sync Follows'
+'on':
+  schedule:
+  - cron: 0 0 * * 0
+  workflow_dispatch: null
+  repository_dispatch:
+    types:
+    - profile-sync-follows
+jobs:
+  run:
+    uses: ./.github/workflows/profile/sync-follows.yml
+    secrets: inherit
